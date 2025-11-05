@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Email Triage Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        }
+        .flow-box {
+            background-color: #ffffff;
+            border: 2px solid #0B4F6C;
+            color: #0B4F6C;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            min-width: 150px;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: #01BAEF;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flow-arrow {
+                transform: rotate(0deg);
+            }
+        }
+        .timeline-card {
+            background-color: #ffffff;
+            border-left: 6px solid #01BAEF;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2rem;
+            height: 2rem;
+            background-color: #01BAEF;
+            border: 4px solid #ffffff;
+            border-radius: 9999px;
+            z-index: 10;
+        }
+        .kpi-card {
+            background-color: #F7F7F7;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body class="bg-[#F7F7F7] text-[#333333]">
+
+    <header class="bg-[#0B4F6C] text-white p-8 md:p-12 text-center rounded-b-lg shadow-lg mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Intelligent Email Triage Automation</h1>
+        <p class="text-xl md:text-2xl text-[#98F5E1] max-w-3xl mx-auto">
+            A Proof of Concept for transforming email management with AI, Microsoft Copilot Studio, and the Power Platform.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-12">
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">The Challenge: Drowning in Emails</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                Manual email triage is a major drain on productivity. The sheer volume of messages fragments attention, introduces human error, and creates process bottlenecks that simply cannot scale with business demand.
+            </p>
+            <div class="chart-container-bar" style="position: relative; height: 350px; max-height: 350px; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <canvas id="challengeChart"></canvas>
+            </div>
+            <p class="text-center text-gray-600 mt-4">
+                This chart illustrates the perceived impact of key challenges associated with manual email processing, highlighting time-consuming tasks and overload as primary pain points.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">The Value of AI Automation</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                By automating triage, we transform reactive processes into proactive, intelligent workflows. This enhances responsiveness and frees employees to focus on strategic, high-value work.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-[#F7F7F7] p-6 rounded-lg border-l-4 border-[#01BAEF] shadow">
+                    <h3 class="text-xl font-semibold text-[#0B4F6C] mb-2">Proactive Workflows</h3>
+                    <p class="text-gray-600">Converts reactive email handling into intelligent, automated flows.</p>
+                </div>
+                <div class="bg-[#F7F7F7] p-6 rounded-lg border-l-4 border-[#01BAEF] shadow">
+                    <h3 class="text-xl font-semibold text-[#0B4F6C] mb-2">Enhanced Responsiveness</h3>
+                    <p class="text-gray-600">Ensures faster, more consistent, and more accurate customer responses.</p>
+                </div>
+                <div class="bg-[#F7F7F7] p-6 rounded-lg border-l-4 border-[#01BAEF] shadow">
+                    <h3 class="text-xl font-semibold text-[#0B4F6C] mb-2">Strategic Employee Focus</h3>
+                    <p class="text-gray-600">Frees up valuable employee time from repetitive tasks for high-value work.</p>
+                </div>
+                <div class="bg-[#F7F7F7] p-6 rounded-lg border-l-4 border-[#01BAEF] shadow">
+                    <h3 class="text-xl font-semibold text-[#0B4F6C] mb-2">Personalized Interaction</h3>
+                    <p class="text-gray-600">Enables automated, yet personalized, communication at scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">Proof of Concept: Success Criteria</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                This Proof of Concept (POC) is designed to validate the system's feasibility. Success will be measured against these five key performance indicators (KPIs).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="kpi-card">
+                    <h3 class="text-xl font-semibold text-[#01BAEF] mb-3">Automation Rate</h3>
+                    <div class="chart-container-donut" style="position: relative; height: 200px; max-height: 200px; width: 100%; max-width: 200px; margin-left: auto; margin-right: auto;">
+                        <canvas id="automationChart"></canvas>
+                    </div>
+                    <p class="text-2xl font-bold text-[#0B4F6C] mt-3">Target: >80%</p>
+                </div>
+                <div class="kpi-card justify-center">
+                    <h3 class="text-xl font-semibold text-[#01BAEF] mb-3">Average Triage Time</h3>
+                    <div class="text-6xl font-extrabold text-[#0B4F6C] my-10 md:my-16">-50%</div>
+                    <p class="text-2xl font-bold text-[#0B4F6C] mt-3">Target: 50% Reduction</p>
+                </div>
+                <div class="kpi-card justify-center">
+                    <h3 class="text-xl font-semibold text-[#01BAEF] mb-3">Critical Response Time</h3>
+                    <div class="text-6xl font-extrabold text-[#0B4F6C] my-10 md:my-16">&lt;15</div>
+                    <p class="text-2xl font-bold text-[#0B4F6C] mt-3">Target: < 15 Minutes</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="text-xl font-semibold text-[#01BAEF] mb-3">Human Error Rate</h3>
+                    <div class="chart-container-donut" style="position: relative; height: 200px; max-height: 200px; width: 100%; max-width: 200px; margin-left: auto; margin-right: auto;">
+                        <canvas id="errorChart"></canvas>
+                    </div>
+                    <p class="text-2xl font-bold text-[#0B4F6C] mt-3">Target: &lt;1%</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="text-xl font-semibold text-[#01BAEF] mb-3">User Adoption</h3>
+                    <div class="chart-container-donut" style="position: relative; height: 200px; max-height: 200px; width: 100%; max-width: 200px; margin-left: auto; margin-right: auto;">
+                        <canvas id="adoptionChart"></canvas>
+                    </div>
+                    <p class="text-2xl font-bold text-[#0B4F6C] mt-3">Target: 75%</p>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-8">
+                The donut charts visualize the target state for proportional metrics (Automation, Error, Adoption), showing the desired outcome (blue) versus the remainder.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">Solution Architecture</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                The solution operates as a seamless flow, orchestrating several key Microsoft components to analyze, classify, and act on incoming emails.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 my-8 p-4 overflow-x-auto">
+                <div class="flow-box flex-shrink-0">
+                    <span class="text-2xl">📥</span><br>Outlook Event
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flex-shrink-0">
+                    <span class="text-2xl">⚙️</span><br>Power Automate (Trigger)
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flex-shrink-0 bg-[#01BAEF] text-white border-[#01BAEF]">
+                    <span class="text-2xl">🤖</span><br>Copilot Studio (Analyze)
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flex-shrink-0">
+                    <span class="text-2xl">⚙️</span><br>Power Automate (Action)
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flex-shrink-0">
+                    <span class="text-2xl">📤</span><br>Outlook Action
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-4">
+                This diagram shows the high-level data flow: An Outlook event triggers Power Automate, which passes the email to Copilot Studio for analysis. Based on the agent's decision, Power Automate executes the final action back in Outlook.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">3-Phase Implementation Roadmap</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                The POC will be developed and deployed following a structured three-phase process, from initial planning and data preparation to a controlled pilot deployment.
+            </p>
+            <div class="relative w-full p-4 md:p-8">
+                <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-[#75E6DA] -ml-0.5"></div>
+                
+                <div class="relative mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="w-full md:w-2/5">
+                            <div class="timeline-card">
+                                <h3 class="text-2xl font-bold text-[#01BAEF] mb-3">Phase 1: Planning</h3>
+                                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                    <li>Formalize triage logic (Urgent, Support, etc.)</li>
+                                    <li>Collect and label historical email data</li>
+                                    <li>Train initial AI classification model</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-1/5 hidden md:block"></div>
+                        <div class="w-full md:w-2/5"></div>
+                    </div>
+                </div>
+
+                <div class="relative mb-12">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="w-full md:w-2/5 order-1 md:order-3">
+                            <div class="timeline-card">
+                                <h3 class="text-2xl font-bold text-[#01BAEF] mb-3">Phase 2: Building</h3>
+                                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                    <li>Create Power Automate trigger flow</li>
+                                    <li>Connect flow to Copilot Studio agent</li>
+                                    <li>Author agent logic to interpret email</li>
+                                    <li>Define automated actions (Move, Flag, Respond)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-1/5 hidden md:block order-2"></div>
+                        <div class="w-full md:w-2/5 order-3 md:order-1"></div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="w-full md:w-2/5">
+                            <div class="timeline-card">
+                                <h3 class="text-2xl font-bold text-[#01BAEF] mb-3">Phase 3: Testing & Deployment</h3>
+                                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                    <li>Test agent behavior with manual triggers</li>
+                                    <li>Validate full workflow with live test emails</li>
+                                    <li>Deploy to a small, supervised pilot group</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-1/5 hidden md:block"></div>
+                        <div class="w-full md:w-2/5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-[#0B4F6C] mb-4 text-center">Comparison: Manual vs. Automated Triage</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                The automated solution directly addresses the core challenges of the manual process, delivering clear, measurable benefits across the board.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-lg table-auto shadow-lg rounded-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-[#0B4F6C] text-white">
+                            <th class="text-left p-4 font-semibold">Manual Process Challenge</th>
+                            <th class="text-left p-4 font-semibold">Automated Solution</th>
+                            <th class="text-left p-4 font-semibold">Key Benefit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b border-gray-200">
+                            <td class="p-4 text-gray-700">Time-consuming & Repetitive</td>
+                            <td class="p-4 text-gray-800 font-medium">AI-powered autonomous agent</td>
+                            <td class="p-4 text-gray-600">Frees up employees</td>
+                        </tr>
+                        <tr class="bg-[#F7F7F7] border-b border-gray-200">
+                            <td class="p-4 text-gray-700">Human Error & Inconsistency</td>
+                            <td class="p-4 text-gray-800 font-medium">Standardized rules & logic</td>
+                            <td class="p-4 text-gray-600">Reduces mistakes</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200">
+                            <td class="p-4 text-gray-700">Limited Scalability</td>
+                            <td class="p-4 text-gray-800 font-medium">Event-driven, scalable workflow</td>
+                            <td class="p-4 text-gray-600">Easily handles high volumes</td>
+                        </tr>
+                        <tr class="bg-[#F7F7F7]">
+                            <td class="p-4 text-gray-700">Lack of Visibility</td>
+                            <td class="p-4 text-gray-800 font-medium">Centralized analytics</td>
+                            <td class="p-4 text-gray-600">Provides real-time tracking</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="bg-[#0B4F6C] text-white rounded-lg shadow-md p-8 md:p-10">
+            <h2 class="text-3xl font-bold text-center mb-6">Conclusion & Recommendations</h2>
+            <p class="text-lg text-center text-gray-200 max-w-3xl mx-auto mb-6">
+                The Intelligent Email Triage POC is not only technically feasible but also promises a significant return on investment by improving efficiency, accuracy, and the overall customer experience.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <div class="bg-white text-[#0B4F6C] p-6 rounded-lg shadow-lg flex-1">
+                    <h3 class="text-2xl font-bold text-[#01BAEF] mb-3">Recommendations</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Proceed with Pilot:</strong> Initiate the planned POC with a small, dedicated pilot group to gather real-world data.</li>
+                        <li><strong>Use Service Account:</strong> Create a dedicated service account with limited privileges for the agent author to ensure security.</li>
+                        <li><strong>Plan for Integration:</strong> If the pilot is successful, plan the next phase of integration with other business systems like Dynamics 365.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-gray-500 text-sm">
+        <p>Infographic based on the Intelligent Email Triage Automation POC proposal.</p>
+        <p>&copy; 2025. All data is illustrative.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', (event) => {
+
+            const wrapLabel = (label, maxWidth = 16) => {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+
+                words.forEach(word => {
+                    if (currentLine.length + word.length <= maxWidth) {
+                        currentLine += (currentLine.length > 0 ? ' ' : '') + word;
+                    } else {
+                        if (currentLine.length > 0) {
+                           lines.push(currentLine);
+                        }
+                        currentLine = word;
+                    }
+                });
+                lines.push(currentLine);
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const commonDoughnutOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+            
+            const ctxChallenge = document.getElementById('challengeChart');
+            if (ctxChallenge) {
+                new Chart(ctxChallenge, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabel('Time-Consuming Tasks'), 
+                            wrapLabel('Email Overload'), 
+                            wrapLabel('Scalability Bottlenecks'), 
+                            wrapLabel('Human Error & Inconsistency')
+                        ],
+                        datasets: [{
+                            label: 'Impact Score (Illustrative)',
+                            data: [90, 85, 70, 65],
+                            backgroundColor: ['#01BAEF', '#75E6DA', '#98F5E1', '#0B4F6C'],
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: {
+                                    display: false
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctxAutomation = document.getElementById('automationChart');
+            if (ctxAutomation) {
+                new Chart(ctxAutomation, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Automated', 'Manual'],
+                        datasets: [{
+                            data: [80, 20],
+                            backgroundColor: ['#01BAEF', '#E0E0E0'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: commonDoughnutOptions
+                });
+            }
+
+            const ctxError = document.getElementById('errorChart');
+            if (ctxError) {
+                new Chart(ctxError, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Successful', 'Error'],
+                        datasets: [{
+                            data: [99, 1],
+                            backgroundColor: ['#01BAEF', '#E0E0E0'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: commonDoughnutOptions
+                });
+            }
+
+            const ctxAdoption = document.getElementById('adoptionChart');
+            if (ctxAdoption) {
+                new Chart(ctxAdoption, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Adopted', 'Not Adopted'],
+                        datasets: [{
+                            data: [75, 25],
+                            backgroundColor: ['#01BAEF', '#E0E0E0'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: commonDoughnutOptions
+                });
+            }
+        });
+    </script>
+</body>
+</html>
